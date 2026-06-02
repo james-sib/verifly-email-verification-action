@@ -1,0 +1,29 @@
+name: "Verifly Email Verification"
+description: "Verify or clean email lists in GitHub Actions using the Verifly API."
+author: "Verifly"
+inputs:
+  api-key:
+    description: "Verifly API key starting with vf_. Prefer secrets.VERIFLY_API_KEY."
+    required: true
+  file:
+    description: "Path to a file containing one email per line, CSV, or whitespace-separated emails."
+    required: true
+  mode:
+    description: "verify or clean"
+    required: false
+    default: "verify"
+  output:
+    description: "Output JSON path."
+    required: false
+    default: "verifly-results.json"
+outputs:
+  output:
+    description: "Path to the JSON results file."
+  total:
+    description: "Number of unique email addresses submitted to Verifly."
+runs:
+  using: "node20"
+  main: "verify-csv.js"
+branding:
+  icon: "check-circle"
+  color: "green"
